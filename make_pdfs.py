@@ -6,13 +6,13 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image
-pdfmetrics.registerFont(TTFont("DV", "fonts/DejaVuSans.ttf")); pdfmetrics.registerFont(TTFont("DVB", "fonts/DejaVuSans-Bold.ttf"))
+pdfmetrics.registerFont(TTFont("DV", "DejaVuSans.ttf")); pdfmetrics.registerFont(TTFont("DVB", "DejaVuSans-Bold.ttf"))
 T = ParagraphStyle("t", fontName="DVB", fontSize=13, leading=16, spaceAfter=4)
 H = ParagraphStyle("h", fontName="DVB", fontSize=9.5, leading=12, spaceBefore=5)
 B = ParagraphStyle("b", fontName="DV", fontSize=8.4, leading=10.6)
 doc = lambda f: SimpleDocTemplate(f, pagesize=A4, leftMargin=15*mm, rightMargin=15*mm, topMargin=12*mm, bottomMargin=10*mm)
 
-c = pd.read_csv("data_clean.csv"); r = pd.read_csv("outputs/test_results.csv").set_index("hypothesis")
+c = pd.read_csv("data_clean.csv"); r = pd.read_csv("test_results.csv").set_index("hypothesis")
 w = c[c.in_window == 1]; nd = int(w.topic_delivery.sum())
 neg = w.groupby("topic_delivery").is_negative.mean()
 a = w[w.period != "other"]; per = a.groupby("period").topic_delivery.mean()
@@ -31,7 +31,7 @@ sec("What is in the data", f"{len(c):,} reviews (ru: newest 8,000 from 2025-08-2
     "Per review: date, star rating 1–5, helpful votes, app version, review text, Kaspi reply text and reply date. "
     "Derived: target is_negative (1–2★), topic flags (delivery / seller / payment) from fixed keyword rules, reply time in hours, period. "
     f"Analysis window 2025-09-01 – 2026-12-09: {len(w):,} reviews, {nd} about delivery. "
-    "Files: data_raw.csv (as collected, personal data masked), data_clean.csv (17 columns, no free text), dictionary in docs/data_dictionary.md.")
+    "Files: data_raw.csv (as collected, personal data masked), data_clean.csv (17 columns, no free text), dictionary in data_dictionary.md.")
 sec("Cleaning", "Duplicates by review_id: 0. Bad dates or scores: 0. Types set (dates, integers). Missing app version (2,768) → 'unknown'. "
     "No Kaspi reply (436) → reply_hours empty. Reply dated before the (edited) review (699) → reply_hours empty. "
     "Outliers: thumbs_up and reply_hours are very skewed; kept, and the reply-time test is a rank test. "
@@ -69,6 +69,6 @@ s = [Paragraph("Memo — Kaspi Магазин: delivery as the bottleneck", T),
 t = Table([[Paragraph(f"<b>{x}</b>", B), Paragraph(y, B)] for x, y in rows], colWidths=[28*mm, 152*mm])
 t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("GRID", (0, 0), (-1, -1), 0.4, "#888888"),
                        ("BACKGROUND", (0, 0), (0, -1), "#eef2f5"), ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]))
-s += [t, Spacer(1, 6), Image("outputs/delivery_reviews.png", width=180*mm, height=65*mm)]
+s += [t, Spacer(1, 6), Image("delivery_reviews.png", width=180*mm, height=65*mm)]
 doc("memo.pdf").build(s)
 print("written data_note.pdf, memo.pdf")

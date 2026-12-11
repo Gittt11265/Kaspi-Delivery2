@@ -6,7 +6,7 @@ md = lambda s: C.append(nbf.v4.new_markdown_cell(s))
 code = lambda s: C.append(nbf.v4.new_code_cell(s))
 md("""# Kaspi.kz — is delivery the bottleneck of Kaspi Магазин?
 DA Project 2, Task 2. Data: public Google Play reviews of `kz.kaspi.mobile` (ru + kk), collected 2026-12-10.
-Hypotheses were fixed before this analysis: see `docs/hypotheses.md`.
+Hypotheses were fixed before this analysis: see `hypotheses.md`.
 
 This notebook turns `data_raw.csv` (collected reviews, personal data masked) into `data_clean.csv`, then runs the three pre-registered tests.""")
 code("""import re, numpy as np, pandas as pd, matplotlib
@@ -19,10 +19,10 @@ DELIVERY = r"достав|курьер|постамат|посылк|приве�
 SELLER = r"продав|сатушы|возврат"          # exploratory only
 PAYMENT = r"перевод|оплат|платеж|платёж|кредит|рассрочк|карт"  # exploratory only
 log = []""")
-md("## 1. Raw file\nAuthor names/avatars were never collected. Phone numbers and e-mails inside texts were masked by `scraper/mask_raw.py` (6 texts), so `data_raw.csv` is safe to publish.")
+md("## 1. Raw file\nAuthor names/avatars were never collected. Phone numbers and e-mails inside texts were masked by `mask_raw.py` (6 texts), so `data_raw.csv` is safe to publish.")
 code("""raw = pd.read_csv("data_raw.csv", dtype=str)
 print(raw.shape)
-log.append(("raw rows", len(raw), "")); log.append(("texts with masked number/e-mail", 6, "privacy, scraper/mask_raw.py"))""")
+log.append(("raw rows", len(raw), "")); log.append(("texts with masked number/e-mail", 6, "privacy, mask_raw.py"))""")
 md("## 2. Cleaning")
 code("""df = raw.copy()
 n0 = len(df)
@@ -71,7 +71,7 @@ code("""COLS = ["review_id", "lang", "review_date", "year_month", "score", "is_n
 clean = df[COLS].copy()
 assert not clean["review_id"].duplicated().any()
 clean.to_csv("data_clean.csv", index=False)
-pd.DataFrame(log, columns=["step", "rows", "reason"]).to_csv("outputs/cleaning_log.csv", index=False)
+pd.DataFrame(log, columns=["step", "rows", "reason"]).to_csv("cleaning_log.csv", index=False)
 print(clean.shape); pd.DataFrame(log, columns=["step", "rows", "reason"])""")
 md("## 3. Checking the topic rule\nA random sample of 30 reviews flagged as delivery, read by hand, to estimate how often the rule is right.")
 code("""w = df[df["in_window"] == 1]
@@ -101,7 +101,7 @@ res.append(["H0-3", "reply time: delivery = other", "Mann-Whitney U", round(u, 1
             f"median {x.median():.1f} h vs {y.median():.1f} h (n={len(x)} vs {len(y)})"])
 out = pd.DataFrame(res, columns=["hypothesis", "H0", "test", "statistic", "p_value", "effect"])
 out["decision"] = np.where(out["p_value"] < ALPHA, "H0 rejected", "H0 not rejected")
-out.to_csv("outputs/test_results.csv", index=False)
+out.to_csv("test_results.csv", index=False)
 out""")
 md("## 5. Figure")
 code("""m = w.groupby("year_month").agg(n=("score", "size"), deliv=("topic_delivery", "mean"))
@@ -112,7 +112,7 @@ ax[0].tick_params(axis="x", rotation=90)
 ax[1].plot(neg.index, neg[1] * 100, marker="o", label="delivery reviews")
 ax[1].plot(neg.index, neg[0] * 100, marker="o", label="other reviews")
 ax[1].set_title("Share of 1-2 star reviews, %"); ax[1].legend(); ax[1].tick_params(axis="x", rotation=90)
-plt.tight_layout(); plt.savefig("outputs/delivery_reviews.png", dpi=150)""")
+plt.tight_layout(); plt.savefig("delivery_reviews.png", dpi=150)""")
 md("## 6. Exploratory (not pre-registered)")
 code("""ex = w.groupby(["topic_delivery", "topic_seller", "topic_payment"]).agg(n=("score", "size"), neg=("is_negative", "mean")).round(3)
 print(ex)

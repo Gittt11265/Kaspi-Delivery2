@@ -1,4 +1,4 @@
-"""Mask phone numbers and e-mails inside review texts. Usage: python mask_raw.py raw_reviews_2026-12-10.csv ../data_raw.csv"""
+"""Mask phone numbers and e-mails inside review texts. Usage: python mask_raw.py raw_reviews_2026-12-10.csv data_raw.csv"""
 import re, sys
 import pandas as pd
 PHONE = re.compile(r"(?:\+?\d[\d\s\-()]{8,}\d)")

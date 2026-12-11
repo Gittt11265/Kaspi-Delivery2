@@ -1,6 +1,6 @@
 step,rows,reason
 raw rows,12337,
-texts with masked number/e-mail,6,"privacy, scraper/mask_raw.py"
+texts with masked number/e-mail,6,"privacy, mask_raw.py"
 duplicate review_id removed,0,same review collected twice
 rows with bad date/score removed,0,cannot be analysed
 reply time < 0 set to missing,699,reply edited before review edit

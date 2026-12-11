@@ -13,15 +13,15 @@ and Kaspi answers delivery complaints as fast as others (both H0 not rejected).
 | `analysis.ipynb` | Cleaning steps, topic-rule check, 3 pre-registered tests, figure, bias check |
 | `data_note.pdf` | 1 page: sources, contents, what is missing, what not to use it for |
 | `memo.pdf` | 1 page: Problem → Bottleneck → H1 → H0 → Result → Advice |
-| `docs/hypotheses.md` | Hypotheses fixed before the analysis |
-| `docs/data_dictionary.md` | Every column: meaning, type, unit, range, missing code |
-| `docs/sources.md` | Sources with URLs and download dates |
-| `scraper/collect_reviews.py`, `scraper/mask_raw.py` | Collection script (run 2026-12-10) and masking of numbers/e-mails → `data_raw.csv` |
-| `outputs/` | test_results.csv, cleaning_log.csv, figure |
+| `hypotheses.md` | Hypotheses fixed before the analysis |
+| `data_dictionary.md` | Every column: meaning, type, unit, range, missing code |
+| `sources.md` | Sources with URLs and download dates |
+| `collect_reviews.py`, `mask_raw.py` | Collection script (run 2026-12-10) and masking of numbers/e-mails → `data_raw.csv` |
+| `test_results.csv`, `cleaning_log.csv`, `delivery_reviews.png` | Test results, cleaning log, figure |
 
 ## Reproduce
 ```
 pip install pandas scipy matplotlib nbformat nbconvert ipykernel reportlab
-python make_notebook.py   # builds data_raw.csv, data_clean.csv, outputs/, analysis.ipynb
+python make_notebook.py   # builds data_clean.csv, test_results.csv, cleaning_log.csv, the figure and analysis.ipynb
 python make_pdfs.py       # builds data_note.pdf and memo.pdf
 ```
